@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل أطباء بني حميل | مركز البلينا - سوهاج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f6cbd;
+      --primary-dark: #0a4f8c;
+      --primary-light: #e8f3fc;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0a4f8c 0%, #0f6cbd 60%, #0d9488 100%);
+      color: #fff;
+      padding: 2rem 1rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(10, 79, 140, 0.2);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .badge-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      backdrop-filter: blur(4px);
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 650px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 18px;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-pill span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: -1.5rem auto 2.5rem;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    /* Controls Card */
+    .controls-panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 2.6rem 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    /* Specialty Chips */
+    .chips-wrapper {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip:hover {
+      background: #e2e8f0;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .chip .count {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .chip.active .count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Toolbar info */
+    .results-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .results-count {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .doc-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 0.9rem;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doc-title h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .spec-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #0f766e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .doc-details {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .detail-row span.icon {
+      flex-shrink: 0;
+    }
+
+    .detail-row strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-call {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-call:hover {
+      background: #15803d;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: #1ebe5d;
+    }
+
+    .btn-edit {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .btn-edit:hover {
+      background: #e2e8f0;
+    }
+
+    /* Table View */
+    .table-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      display: none;
+    }
+
+    .table-wrapper.active {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="badge-loc">📍 بني حميل - مركز البلينا - سوهاج</div>
+      <h1>دليل أطباء بني حميل الشامل</h1>
+      <p>ابحث بسهولة عن الأطباء والعيادات حسب الاسم أو التخصص الطبي أو العنوان داخل بني حميل</p>
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <strong id="statTotal">0</strong>
+          <span>إجمالي الأطباء</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statSpecs">0</strong>
+          <span>تخصص طبي</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statPhones">0</strong>
+          <span>أرقام متاحة</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls-panel">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="ابحث باسم الطبيب، التخصص، أو مكان العيادة (مثل: شرق السوق، الموقف، ستوديو كايرو...)" />
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-outline active" id="btnCardView" onclick="setView('cards')">🗂️ بطاقات</button>
+          <button class="btn btn-outline" id="btnTableView" onclick="setView('table')">📋 جدول</button>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-primary" onclick="openModal()">+ إضافة طبيب</button>
+          <button class="btn btn-outline" onclick="exportCSV()" title="تصدير البيانات كملف إكسل">📥 تصدير CSV</button>
+        </div>
+      </div>
+
+      <div class="chips-wrapper" id="specialtyChips"></div>
+    </section>
+
+    <div class="results-toolbar">
+      <div class="results-count" id="resultsCount">جاري تحميل البيانات...</div>
+      <button class="btn btn-outline" id="resetFiltersBtn" style="display:none; padding: 4px 12px; font-size: 0.8rem;" onclick="resetFilters()">إعادة ضبط البحث</button>
+    </div>
+
+    <div class="doctors-grid" id="doctorsGrid"></div>
+
+    <div class="table-wrapper" id="tableWrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم الطبيب</th>
+            <th>التخصص</th>
+            <th>العنوان</th>
+            <th>رقم الهاتف</th>
+            <th>مواعيد العمل</th>
+            <th>الكشف</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="doctorsTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>لا توجد نتائج مطابقة لبحثك</h3>
+      <p>جرب البحث بكلمة أخرى أو اختر تخصصاً مختلفاً من القائمة أعلاه.</p>
+    </div>
+  </main>
+
+  <footer>
+    دليل أطباء بني حميل &copy; 2026 — متاح مجاناً لخدمة أهالي بني حميل ومركز البلينا
+  </footer>
+
+  <!-- Modal Add / Edit -->
+  <div class="modal-backdrop" id="doctorModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">إضافة / تعديل بيانات طبيب</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="doctorForm" onsubmit="saveDoctor(event)">
+        <input type="hidden" id="docId" />
+        <div class="form-group">
+          <label>اسم الطبيب *</label>
+          <input type="text" id="docName" required placeholder="مثال: د. أحمد محمد" />
+        </div>
+        <div class="form-group">
+          <label>التخصص *</label>
+          <input type="text" id="docSpecialty" required placeholder="مثال: أطفال، باطنة، أسنان..." />
+        </div>
+        <div class="form-group">
+          <label>العنوان التفصيلي</label>
+          <input type="text" id="docAddress" placeholder="مثال: بني حميل - شرق السوق" />
+        </div>
+        <div class="form-group">
+          <label>رقم العيادة / واتساب</label>
+          <input type="tel" id="docPhone" placeholder="مثال: 01000000000" />
+        </div>
+        <div class="form-group">
+          <label>مواعيد العمل</label>
+          <input type="text" id="docHours" placeholder="مثال: يومياً من 5 مساءً إلى 10 مساءً" />
+        </div>
+        <div class="form-group">
+          <label>قيمة الكشف</label>
+          <input type="text" id="docFee" placeholder="مثال: 100 جنيه" />
+        </div>
+        <div style="display:flex; gap:8px; margin-top:1rem;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">حفظ البيانات</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_DOCTORS = [
+  {
+    "id": 1,
+    "name": "احمد اللطيف العريبي",
+    "specialty": "أطفال",
+    "address": "بني حميل بجوار موقف السيارات امام صيدلية د/سميرة حفني",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 2,
+    "name": "جمال يوسف عرقان",
+    "specialty": "باطنة وحميات",
+    "address": "بني حميل بجوار موقف السيارات امام صيدلية د/سميرة حفني",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 3,
+    "name": "عبدالرحيم حمدي الحاكم",
+    "specialty": "باطنة",
+    "address": "بني حميل بمنزلة الكائن بطريق",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 4,
+    "name": "حمادة طنطاوي سلام",
+    "specialty": "أطفال",
+    "address": "بني حميل بجوار بنك الغاز",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 5,
+    "name": "حماد المسن أبو الشيخ",
+    "specialty": "باطنة",
+    "address": "بني حميل بجوار الموقف الجديد",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 6,
+    "name": "محمد جابر",
+    "specialty": "نساء وتوليد",
+    "address": "بني حميل امام المستشفى القديمة بجوار صيدلية /احمد عبدالوهاب",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 7,
+    "name": "فريد احمد حسانين",
+    "specialty": "انف واذن وحنجرة",
+    "address": "بني حميل خلف مدرسة السلام",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 8,
+    "name": "عاصم محمد القاضي",
+    "specialty": "صدرية وحساسية",
+    "address": "بني حميل قبلي البلد امام مسجد ال حجازي",
+    "phone": "01557124581",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 9,
+    "name": "ممدوح العمراني",
+    "specialty": "ممارس عام",
+    "address": "بني حميل قبلي البلد",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 10,
+    "name": "احمد حسن الشلخي",
+    "specialty": "انف واذن وحنجرة",
+    "address": "بني حميل - مركز البلينا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 11,
+    "name": "محمد محي الدين الحداد",
+    "specialty": "باطنة",
+    "address": "بني حميل  شرقي السوق",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 12,
+    "name": "هشام ياسر علي",
+    "specialty": "باطنة وحميات",
+    "address": "بني حميل امام المستشفى القديمة بجوار صيدلية /احمد عبدالوهاب",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 13,
+    "name": "أسامة إسماعيل عليو",
+    "specialty": "أطفال",
+    "address": "بني حميل - مركز البلينا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 14,
+    "name": "اسلام فوزي",
+    "specialty": "نساء وتوليد",
+    "address": "بنى حميل أمام المعهد الابتدائي",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 15,
+    "name": "ايات محمد مرسي",
+    "specialty": "نساء وتوليد",
+    "address": "بني حميل - مركز البلينا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 16,
+    "name": "فوزي السيد عود",
+    "specialty": "مسالك بولية",
+    "address": "بني حميل خلف المجلس القروي القديم",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 17,
+    "name": "دعاء عاطف",
+    "specialty": "نساء وتوليد",
+    "address": "بني حميل شرق السوق امام منزل الحاج أمام عبدة سحلول",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 18,
+    "name": "ابراهيم السيد",
+    "specialty": "عظام",
+    "address": "بني حميل شرق السوق امام منزل الحاج أمام عبدة سحلول",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 19,
+    "name": "محمود عبد الستار النجار",
+    "specialty": "أسنان",
+    "address": "بني حميل شرق السوق امام منزل الحاج أمام عبدة سحلول",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 20,
+    "name": "الهام بغدادي",
+    "specialty": "علاج طبيعي",
+    "address": "بني حميل شرق السوق فوق الصيدلية البطرية",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 21,
+    "name": "ضياء ناصر",
+    "specialty": "أسنان",
+    "address": "بني حميل بجوار الموقف الجديد",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 22,
+    "name": "إسماعيل جمعة",
+    "specialty": "أسنان",
+    "address": "بني حميل اعلي قهوة أبو فردة",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 23,
+    "name": "محمد حمدي القاضي",
+    "specialty": "مسالك بولية",
+    "address": "بني حميل أمام المعهد الأزهري",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 24,
+    "name": "شربات عثمان عبدالرحيم",
+    "specialty": "نساء وتوليد",
+    "address": "بني حميل أمام المعهد الأزهري",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 25,
+    "name": "مريم عياد",
+    "specialty": "نساء وتوليد",
+    "address": "بني حميل أمام ستوديو كايروا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 26,
+    "name": "سماح سعيد",
+    "specialty": "جلدية",
+    "address": "بني حميل بجوار ستوديو كايروا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 27,
+    "name": "علاء فايز",
+    "specialty": "أسنان",
+    "address": "بني حميل أعلي مخبز عروس الصعيد بجوار ستوديو كايروا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 28,
+    "name": "محمد خالد",
+    "specialty": "أسنان",
+    "address": "بنى حميل بجوار مسجد القاضي",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 29,
+    "name": "الهام خيري",
+    "specialty": "نساء وتوليد",
+    "address": "بني حميل اعلي صيدلية د/اسماء",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 30,
+    "name": "خالد حجازي",
+    "specialty": "جراحة",
+    "address": "بني حميل - مركز البلينا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 31,
+    "name": "شريف فوزي",
+    "specialty": "عيون",
+    "address": "بني حميل - مركز البلينا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  },
+  {
+    "id": 32,
+    "name": "ريهام فايز",
+    "specialty": "أطفال",
+    "address": "بني حميل - مركز البلينا",
+    "phone": "",
+    "hours": "",
+    "fee": "",
+    "notes": ""
+  }
+];
+
+    const STORAGE_KEY = 'bani_humayl_doctors_v1';
+    let doctors = [];
+    let selectedSpecialty = 'الكل';
+    let currentView = 'cards';
+
+    function loadDoctors() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          doctors = JSON.parse(saved);
+        } catch (e) {
+          doctors = [...INITIAL_DOCTORS];
+        }
+      } else {
+        doctors = [...INITIAL_DOCTORS];
+      }
+    }
+
+    function persistDoctors() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(doctors));
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = doctors.length;
+      const specs = new Set(doctors.map(d => d.specialty).filter(Boolean));
+      document.getElementById('statSpecs').textContent = specs.size;
+      const withPhone = doctors.filter(d => d.phone && d.phone.trim() !== '').length;
+      document.getElementById('statPhones').textContent = withPhone;
+    }
+
+    function renderChips() {
+      const counts = { 'الكل': doctors.length };
+      doctors.forEach(d => {
+        const s = d.specialty || 'عام';
+        counts[s] = (counts[s] || 0) + 1;
+      });
+
+      const container = document.getElementById('specialtyChips');
+      container.innerHTML = '';
+
+      Object.entries(counts).forEach(([spec, count]) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (selectedSpecialty === spec ? ' active' : '');
+        btn.innerHTML = `<span>${spec}</span><span class="count">${count}</span>`;
+        btn.onclick = () => {
+          selectedSpecialty = spec;
+          renderChips();
+          renderDoctors();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function getFilteredDoctors() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      return doctors.filter(d => {
+        const matchSpec = selectedSpecialty === 'الكل' || d.specialty === selectedSpecialty;
+        const matchQuery = !q ||
+          (d.name && d.name.toLowerCase().includes(q)) ||
+          (d.specialty && d.specialty.toLowerCase().includes(q)) ||
+          (d.address && d.address.toLowerCase().includes(q)) ||
+          (d.phone && d.phone.includes(q));
+        return matchSpec && matchQuery;
+      });
+    }
+
+    function formatWaNumber(phone) {
+      let clean = phone.replace(/\D/g, '');
+      if (clean.startsWith('0')) clean = '2' + clean;
+      else if (!clean.startsWith('20')) clean = '20' + clean;
+      return clean;
+    }
+
+    function renderDoctors() {
+      const filtered = getFilteredDoctors();
+      const grid = document.getElementById('doctorsGrid');
+      const tbody = document.getElementById('doctorsTableBody');
+      const empty = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultsCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      const q = document.getElementById('searchInput').value.trim();
+      resetBtn.style.display = (q || selectedSpecialty !== 'الكل') ? 'inline-flex' : 'none';
+      countEl.textContent = `عرض ${filtered.length} من أصل ${doctors.length} طبيب`;
+
+      grid.innerHTML = '';
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.style.display = 'block';
+        grid.style.display = 'none';
+        document.getElementById('tableWrapper').classList.remove('active');
+        return;
+      }
+
+      empty.style.display = 'none';
+      if (currentView === 'cards') {
+        grid.style.display = 'grid';
+        document.getElementById('tableWrapper').classList.remove('active');
+      } else {
+        grid.style.display = 'none';
+        document.getElementById('tableWrapper').classList.add('active');
+      }
+
+      filtered.forEach((doc, index) => {
+        const initial = doc.name ? doc.name.replace(/^د\.?\s*/, '').charAt(0) : 'ط';
+        const hasPhone = doc.phone && doc.phone.trim() !== '';
+        const waMsg = encodeURIComponent(`السلام عليكم، أود الاستفسار عن مواعيد الكشف في عيادة د. ${doc.name}`);
+
+        // Card
+        const card = document.createElement('div');
+        card.className = 'doc-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="avatar">${initial}</div>
+              <div class="doc-title">
+                <h3>د. ${doc.name}</h3>
+                <span class="spec-badge">${doc.specialty}</span>
+              </div>
+            </div>
+            <div class="doc-details">
+              <div class="detail-row">
+                <span class="icon">📍</span>
+                <span>${doc.address || 'بني حميل - مركز البلينا'}</span>
+              </div>
+              <div class="detail-row">
+                <span class="icon">📞</span>
+                <span>${hasPhone ? `<strong>${doc.phone}</strong>` : 'لم يُضف رقم الهاتف بعد'}</span>
+              </div>
+              ${doc.hours ? `<div class="detail-row"><span class="icon">🕒</span><span>${doc.hours}</span></div>` : ''}
+              ${doc.fee ? `<div class="detail-row"><span class="icon">💵</span><span>الكشف: <strong>${doc.fee}</strong></span></div>` : ''}
+            </div>
+          </div>
+          <div class="card-actions">
+            ${hasPhone ? `
+              <a href="tel:${doc.phone}" class="btn btn-call">📞 اتصال</a>
+              <a href="https://wa.me/${formatWaNumber(doc.phone)}?text=${waMsg}" target="_blank" class="btn btn-wa">💬 واتساب</a>
+            ` : ''}
+            <button class="btn btn-edit" onclick="openModal(${doc.id})">✏️ ${hasPhone ? 'تعديل' : '+ أضف الرقم'}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        // Table row
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td><strong>د. ${doc.name}</strong></td>
+          <td><span class="spec-badge">${doc.specialty}</span></td>
+          <td>${doc.address || 'بني حميل'}</td>
+          <td>${hasPhone ? `<a href="tel:${doc.phone}">${doc.phone}</a>` : '-'}</td>
+          <td>${doc.hours || '-'}</td>
+          <td>${doc.fee || '-'}</td>
+          <td><button class="btn btn-edit" style="padding:4px 10px; font-size:0.8rem;" onclick="openModal(${doc.id})">تعديل</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.getElementById('btnCardView').classList.toggle('active', view === 'cards');
+      document.getElementById('btnTableView').classList.toggle('active', view === 'table');
+      renderDoctors();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      selectedSpecialty = 'الكل';
+      renderChips();
+      renderDoctors();
+    }
+
+    function openModal(id = null) {
+      const modal = document.getElementById('doctorModal');
+      const form = document.getElementById('doctorForm');
+      form.reset();
+
+      if (id !== null) {
+        const doc = doctors.find(d => d.id === id);
+        if (doc) {
+          document.getElementById('modalTitle').textContent = `تعديل بيانات د. ${doc.name}`;
+          document.getElementById('docId').value = doc.id;
+          document.getElementById('docName').value = doc.name || '';
+          document.getElementById('docSpecialty').value = doc.specialty || '';
+          document.getElementById('docAddress').value = doc.address || '';
+          document.getElementById('docPhone').value = doc.phone || '';
+          document.getElementById('docHours').value = doc.hours || '';
+          document.getElementById('docFee').value = doc.fee || '';
+        }
+      } else {
+        document.getElementById('modalTitle').textContent = 'إضافة طبيب جديد للدليل';
+        document.getElementById('docId').value = '';
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('doctorModal').classList.remove('open');
+    }
+
+    function saveDoctor(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('docId').value;
+      const payload = {
+        name: document.getElementById('docName').value.trim(),
+        specialty: document.getElementById('docSpecialty').value.trim(),
+        address: document.getElementById('docAddress').value.trim() || 'بني حميل - مركز البلينا',
+        phone: document.getElementById('docPhone').value.trim(),
+        hours: document.getElementById('docHours').value.trim(),
+        fee: document.getElementById('docFee').value.trim()
+      };
+
+      if (idVal) {
+        const idx = doctors.findIndex(d => d.id === Number(idVal));
+        if (idx !== -1) {
+          doctors[idx] = { ...doctors[idx], ...payload };
+        }
+      } else {
+        const maxId = doctors.reduce((m, d) => Math.max(m, d.id || 0), 0);
+        doctors.unshift({ id: maxId + 1, ...payload });
+      }
+
+      persistDoctors();
+      updateStats();
+      renderChips();
+      renderDoctors();
+      closeModal();
+    }
+
+    function exportCSV() {
+      const headers = ['م', 'اسم الطبيب', 'التخصص', 'العنوان', 'رقم الهاتف', 'مواعيد العمل', 'قيمة الكشف'];
+      const rows = doctors.map((d, i) => [
+        i + 1,
+        `"${(d.name || '').replace(/"/g, '""')}"`,
+        `"${(d.specialty || '').replace(/"/g, '""')}"`,
+        `"${(d.address || '').replace(/"/g, '""')}"`,
+        `"${(d.phone || '').replace(/"/g, '""')}"`,
+        `"${(d.hours || '').replace(/"/g, '""')}"`,
+        `"${(d.fee || '').replace(/"/g, '""')}"`
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'دليل_أطباء_بني_حميل_محدث.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderDoctors);
+    document.getElementById('doctorModal').addEventListener('click', (e) => {
+      if (e.target.id === 'doctorModal') closeModal();
+    });
+
+    loadDoctors();
+    updateStats();
+    renderChips();
+    renderDoctors();
+  </script>
+</body>
+</html>
