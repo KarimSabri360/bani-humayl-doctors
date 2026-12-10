@@ -1,0 +1,19 @@
+{
+  "name": "الدليل الطبي الشامل - بني حميل",
+  "short_name": "دليل بني حميل",
+  "start_url": "/bani-humayl-doctors/",
+  "scope": "/bani-humayl-doctors/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2966/2966327.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
